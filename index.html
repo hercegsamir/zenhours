@@ -1,15 +1,12 @@
 <!DOCTYPE html>
-<html lang="bs">
+<html lang="hr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ZenHours</title>
+    <title>EasyHours Pro</title>
 
-    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22ZenHours%22,%22short_name%22:%22ZenHours%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23f8fafc%22,%22theme_color%22:%22%230d9488%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%230d9488%27></rect><text y=%27.9em%27 font-size=%2780%27 x=%275%27 fill=%27white%27>✓</text></svg>%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22}]} ">
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22EasyHours%20Pro%22,%22short_name%22:%22EasyHours%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%23f8fafc%22,%22theme_color%22:%22%230d9488%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230d9488%27></rect><circle cx=%2750%27 cy=%2750%27 r=%2730%27 fill=%27none%27 stroke=%27white%27 stroke-width=%278%27></circle><path d=%27M50 30 V50 H65%27 fill=%27none%27 stroke=%27white%27 stroke-width=%278%27 stroke-linecap=%27round%27></path></svg>%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22}]} ">
 
-    <meta name="theme-color" content="#0d9488">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230d9488%22></rect><text y=%22.9em%22 font-size=%2280%22 x=%225%22 fill=%22white%22>✓</text></svg>">
-    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
@@ -24,196 +21,184 @@
             --border: #334155; --input-bg: #0f172a; --input-text: #ffffff; 
         }
 
-        body { 
-            font-family: 'Inter', -apple-system, sans-serif; 
-            background: var(--bg); color: var(--text); 
-            margin: 0; padding: 20px; 
-            display: flex; justify-content: center; transition: 0.3s; 
-        }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; display: flex; justify-content: center; transition: 0.3s; }
+        .dashboard { background: var(--card); padding: 25px; border-radius: 28px; width: 100%; max-width: 500px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); box-sizing: border-box; }
+        
+        @media (max-width: 600px) { body { padding: 0; } .dashboard { border-radius: 0; min-height: 100vh; } }
 
-        .dashboard { 
-            background: var(--card); padding: 25px; border-radius: 24px; 
-            width: 100%; max-width: 500px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
-            box-sizing: border-box;
-        }
-
-        @media (max-width: 600px) {
-            body { padding: 0; background: var(--card); }
-            .dashboard { border-radius: 0; box-shadow: none; padding: 15px; min-height: 100vh; }
-        }
-
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
         .logo-box { display: flex; align-items: center; gap: 10px; }
-        .logo-icon {
-            width: 32px; height: 32px; background: var(--primary); 
-            border-radius: 8px; display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: bold; font-size: 18px;
-        }
-        .logo-text { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
-
-        .grid-main { display: grid; grid-template-columns: 1.2fr 0.8fr 60px; gap: 10px; margin-bottom: 25px; }
-        .grid-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .logo-icon { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; }
         
-        label { font-size: 10px; font-weight: 800; margin-bottom: 5px; display: block; text-transform: uppercase; opacity: 0.5; }
+        .grid-inputs { display: grid; grid-template-columns: 1.2fr 0.8fr 60px; gap: 12px; margin-bottom: 15px; }
+        .full-width { grid-column: span 3; }
         
-        input, select { 
-            padding: 14px; border: 2px solid var(--border); border-radius: 12px; 
-            background: var(--input-bg); color: var(--input-text); 
-            font-size: 16px; font-weight: 600; width: 100%; box-sizing: border-box; 
-        }
-        input:focus { outline: none; border-color: var(--primary); }
+        label { font-size: 11px; font-weight: 700; margin-bottom: 6px; display: block; text-transform: uppercase; opacity: 0.6; letter-spacing: 0.5px; }
+        input, select { padding: 14px; border: 2px solid var(--border); border-radius: 14px; background: var(--input-bg); color: var(--input-text); font-size: 16px; font-weight: 600; width: 100%; box-sizing: border-box; transition: 0.2s; }
         
-        .btn { 
-            padding: 14px; border: none; border-radius: 12px; cursor: pointer; 
-            font-weight: 800; background: var(--primary); color: white; 
-            display: flex; align-items: center; justify-content: center;
-        }
-
-        .btn-pdf { background: #1e293b; width: 100%; margin-top: 25px; height: 55px; font-size: 16px; }
-        [data-theme="dark"] .btn-pdf { background: var(--primary); }
+        .btn { padding: 14px; border: none; border-radius: 14px; cursor: pointer; font-weight: 800; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: var(--primary); color: white; }
         
-        .stat-card { background: var(--bg); padding: 15px; border-radius: 16px; text-align: center; border: 1px solid var(--border); }
-        .stat-card div { font-size: 1.5rem; font-weight: 800; }
+        .grid-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+        .stat-card { background: var(--bg); padding: 18px; border-radius: 20px; border: 1px solid var(--border); text-align: center; }
+        .stat-card div { font-size: 1.5rem; font-weight: 800; margin-top: 5px; }
 
-        .table-wrapper { margin-top: 20px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--border); }
-        th { background: rgba(0,0,0,0.02); font-size: 10px; text-transform: uppercase; }
+        .table-wrapper { margin-top: 20px; border-radius: 18px; border: 1px solid var(--border); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; background: var(--card); }
+        th { background: rgba(0,0,0,0.03); padding: 12px; font-size: 10px; text-transform: uppercase; text-align: left; }
+        td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        .zero-row { opacity: 0.3; }
+        .note-text { font-size: 11px; display: block; opacity: 0.7; font-weight: normal; margin-top: 2px; }
 
-        .chart-container { margin-top: 25px; padding: 10px; background: var(--bg); border-radius: 16px; border: 1px solid var(--border); height: 180px; }
+        .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 25px; }
+        .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--text); }
+        .chart-container { margin-top: 25px; height: 180px; padding: 10px; background: var(--bg); border-radius: 20px; border: 1px solid var(--border); }
     </style>
 </head>
 <body data-theme="light">
 
 <div class="dashboard">
     <div class="header">
-        <div class="logo-box">
-            <div class="logo-icon">✓</div>
-            <div class="logo-text">ZenHours</div>
-        </div>
-        <div style="display: flex; gap: 8px;">
-            <select id="langSelect" onchange="changeLang()" style="width: auto; padding: 4px 8px; font-size: 12px; border-radius: 8px;">
-                <option value="bs">BS</option>
-                <option value="en">EN</option>
-                <option value="de">DE</option>
+        <div class="logo-box"><div class="logo-icon">🕒</div><b style="font-size: 1.4rem;">EasyHours</b></div>
+        <div style="display: flex; gap: 5px;">
+            <select id="langSelect" onchange="changeLang()" style="width: auto; padding: 6px; font-size: 11px; border-radius: 8px; font-weight: bold;">
+                <option value="bsh">BS/SR/HR/CG</option>
+                <option value="en">ENGLISH</option>
+                <option value="de">DEUTSCH</option>
             </select>
-            <button onclick="toggleTheme()" class="btn" style="background:var(--input-bg); color:var(--text); border:2px solid var(--border); padding: 4px 10px; border-radius: 8px;">🌓</button>
+            <button onclick="toggleTheme()" class="btn btn-outline" style="padding: 6px 12px; border-radius: 8px;">🌓</button>
         </div>
     </div>
 
-    <div class="grid-main">
-        <div>
-            <label id="ui-label-date">Datum rada</label>
-            <input type="date" id="workDate">
-        </div>
-        <div>
-            <label id="ui-label-hours">Sati</label>
-            <input type="number" id="workHours" inputmode="decimal" placeholder="0" onkeypress="handleKeyPress(event)">
-        </div>
-        <div style="align-self: end;">
-            <button class="btn" id="ui-btn-add" onclick="addEntry()" style="width: 100%; height: 50px; font-size: 24px;">+</button>
-        </div>
+    <div class="grid-inputs">
+        <div><label id="l-date">Datum</label><input type="date" id="workDate"></div>
+        <div><label id="l-hours">Sati</label><input type="number" id="workHours" inputmode="decimal" placeholder="0"></div>
+        <div style="align-self: end;"><button class="btn btn-primary" style="height: 52px; width: 100%; font-size: 24px;" onclick="addEntry()">+</button></div>
+        <div class="full-width"><label id="l-note">Opis posla / Bilješka</label><input type="text" id="workNote" placeholder="..."></div>
     </div>
     
     <div class="grid-stats">
-        <div>
-            <label id="ui-label-rate">Satnica (€)</label>
-            <input type="number" id="hourlyRate" inputmode="decimal" placeholder="0.00" oninput="updateUI()">
-        </div>
-        <div>
-            <label id="ui-label-month">Arhiva</label>
-            <input type="month" id="monthFilter" onchange="updateUI()">
+        <div><label id="l-rate">Satnica</label><input type="number" id="hourlyRate" oninput="updateUI()"></div>
+        <div><label id="l-curr">Valuta</label>
+            <select id="currencySelect" onchange="updateUI()">
+                <option value="€">€ (EUR)</option>
+                <option value="KM">KM (BAM)</option>
+                <option value="din">din (RSD)</option>
+                <option value="$">$ (USD)</option>
+                <option value="CHF">CHF</option>
+            </select>
         </div>
     </div>
 
+    <div style="margin-bottom:15px;"><label id="l-month">Pregled Mjeseca</label><input type="month" id="monthFilter" onchange="updateUI()"></div>
+
     <div class="grid-stats">
-        <div class="stat-card"><small id="ui-stat-hours">Ukupno Sati</small><div id="totalHours">0</div></div>
-        <div class="stat-card"><small id="ui-stat-earn">Zarada</small><div id="totalEarnings" style="color:var(--primary);">0.00</div></div>
+        <div class="stat-card"><small id="s-h">Sati</small><div id="totalHours">0</div></div>
+        <div class="stat-card"><small id="s-e">Zarada</small><div id="totalEarnings" style="color:var(--primary);">0.00</div></div>
     </div>
 
     <div class="table-wrapper">
         <table>
-            <thead><tr id="ui-table-head"></tr></thead>
+            <thead><tr id="table-head"></tr></thead>
             <tbody id="tableBody"></tbody>
         </table>
     </div>
 
     <div class="chart-container"><canvas id="hoursChart"></canvas></div>
 
-    <button class="btn btn-pdf" id="ui-btn-pdf" onclick="generatePDF()">PREUZMI IZVJEŠTAJ</button>
-    <button onclick="clearAllData()" style="background:none; color:var(--danger); border:none; font-size:11px; margin-top:30px; width:100%; cursor:pointer; opacity:0.5;" id="ui-btn-reset">RESET ARHIVE</button>
+    <div class="actions-grid">
+        <button class="btn btn-primary" onclick="generatePDF()">📄 PDF</button>
+        <button class="btn btn-outline" onclick="exportCSV()">📊 EXCEL</button>
+    </div>
+    
+    <button onclick="clearAllData()" id="btn-reset" style="background:none; color:var(--danger); border:none; font-size:11px; margin-top:30px; width:100%; cursor:pointer; opacity:0.4; font-weight:bold;"></button>
 </div>
 
 <script>
-    // Logic remains the same, optimized for ZenHours PWA
     const translations = {
-        bs: { title: "ZenHours", date: "Datum rada", hours: "Sati", add: "+", rate: "Satnica (€)", month: "Mjesec", statH: "Ukupno Sati", statE: "Zarada", pdf: "PREUZMI IZVJEŠTAJ", reset: "OBRIŠI SVE PODATKE", confirm: "Sigurni ste?", report: "IZVJEŠTAJ RADA" },
-        en: { title: "ZenHours", date: "Date", hours: "Hours", add: "+", rate: "Rate (€)", month: "Month", statH: "Total Hours", statE: "Earnings", pdf: "DOWNLOAD PDF", reset: "CLEAR ALL", confirm: "Are you sure?", report: "WORK REPORT" },
-        de: { title: "ZenHours", date: "Datum", hours: "Std", add: "+", rate: "Satz (€)", month: "Monat", statH: "Stunden", statE: "Lohn", pdf: "PDF BERICHT", reset: "LÖSCHEN", confirm: "Sicher?", report: "BERICHT" }
+        bsh: { date: "Datum", hours: "Sati", note: "Bilješka", rate: "Satnica", curr: "Valuta", month: "Mjesec", sh: "Ukupno Sati", se: "Zarada", reset: "OBRIŠI SVE PODATKE", confirm: "Jeste li sigurni?", headD: "Datum i opis", headH: "Sati" },
+        en: { date: "Date", hours: "Hours", note: "Note", rate: "Rate", curr: "Currency", month: "Month", sh: "Total Hours", se: "Earnings", reset: "CLEAR ALL DATA", confirm: "Are you sure?", headD: "Date & Note", headH: "Hours" },
+        de: { date: "Datum", hours: "Std", note: "Notiz", rate: "Satz", curr: "Währung", month: "Monat", sh: "Stunden", se: "Lohn", reset: "DATEN LÖSCHEN", confirm: "Sicher?", headD: "Datum & Info", headH: "Std" }
     };
 
-    let entries = JSON.parse(localStorage.getItem('zen_v2_final') || "[]");
+    let entries = JSON.parse(localStorage.getItem('eh_pro_v3_final') || "[]");
+    let currentLang = localStorage.getItem('eh_lang') || 'bsh';
     let myChart = null;
-    let currentLang = localStorage.getItem('app_lang') || 'bs';
 
-    function changeLang() { currentLang = document.getElementById('langSelect').value; localStorage.setItem('app_lang', currentLang); updateUI(); }
-    function toggleTheme() { 
-        const t = document.body.dataset.theme === "dark" ? "light" : "dark";
-        document.body.dataset.theme = t; localStorage.setItem('app_theme', t); updateUI();
-    }
-    function handleKeyPress(e) { if (e.key === "Enter") addEntry(); }
+    function changeLang() { currentLang = document.getElementById('langSelect').value; localStorage.setItem('eh_lang', currentLang); updateUI(); }
+    function toggleTheme() { const t = document.body.dataset.theme === "dark" ? "light" : "dark"; document.body.dataset.theme = t; localStorage.setItem('eh_theme', t); }
 
     function addEntry() {
         const d = document.getElementById('workDate').value;
         const hIn = document.getElementById('workHours');
-        const hVal = parseFloat(hIn.value);
-        if(d && !isNaN(hVal)) {
-            entries.push({ id: Date.now(), date: d, hours: hVal });
-            localStorage.setItem('zen_v2_final', JSON.stringify(entries));
-            hIn.value = ''; 
+        const nIn = document.getElementById('workNote');
+        let hVal = parseFloat(hIn.value);
+        if(isNaN(hVal)) hVal = parseFloat(localStorage.getItem('eh_last_h')) || 0;
+
+        if(d && hVal > 0) {
+            entries = entries.filter(e => e.date !== d);
+            entries.push({ id: Date.now(), date: d, hours: hVal, note: nIn.value });
+            localStorage.setItem('eh_pro_v3_final', JSON.stringify(entries));
+            localStorage.setItem('eh_last_h', hVal);
+            hIn.value = ''; nIn.value = ''; hIn.placeholder = hVal;
             updateUI();
         }
     }
 
     function updateUI() {
-        const lang = translations[currentLang] || translations.bs;
-        document.getElementById('ui-label-date').innerText = lang.date;
-        document.getElementById('ui-label-hours').innerText = lang.hours;
-        document.getElementById('ui-label-rate').innerText = lang.rate;
-        document.getElementById('ui-label-month').innerText = lang.month;
-        document.getElementById('ui-stat-hours').innerText = lang.statH;
-        document.getElementById('ui-stat-earn').innerText = lang.statE;
-        document.getElementById('ui-btn-pdf').innerText = lang.pdf;
-        document.getElementById('ui-btn-reset').innerText = lang.reset;
-        document.getElementById('ui-table-head').innerHTML = `<th>${lang.date}</th><th>${lang.hours}</th><th></th>`;
-
-        const filter = document.getElementById('monthFilter').value;
+        const lang = translations[currentLang];
         const rate = parseFloat(document.getElementById('hourlyRate').value) || 0;
-        let filtered = entries.filter(e => e.date.startsWith(filter)).sort((a,b) => new Date(a.date) - new Date(b.date));
+        const currency = document.getElementById('currencySelect').value;
+        const monthFilter = document.getElementById('monthFilter').value;
+
+        document.getElementById('l-date').innerText = lang.date;
+        document.getElementById('l-hours').innerText = lang.hours;
+        document.getElementById('l-note').innerText = lang.note;
+        document.getElementById('l-rate').innerText = lang.rate;
+        document.getElementById('l-curr').innerText = lang.curr;
+        document.getElementById('l-month').innerText = lang.month;
+        document.getElementById('s-h').innerText = lang.sh;
+        document.getElementById('s-e').innerText = lang.se;
+        document.getElementById('btn-reset').innerText = lang.reset;
+        document.getElementById('table-head').innerHTML = `<th>${lang.headD}</th><th>${lang.headH}</th><th></th>`;
+
+        localStorage.setItem('eh_rate', rate);
+        localStorage.setItem('eh_curr', currency);
 
         const tbody = document.getElementById('tableBody');
         tbody.innerHTML = '';
         let totalH = 0;
-        filtered.forEach(e => {
-            totalH += e.hours;
-            const parts = e.date.split('-');
-            const formattedDate = `${parts[2]}.${parts[1]}.${parts[0]}.`;
-            tbody.innerHTML += `<tr><td>${formattedDate}</td><td><b>${e.hours} h</b></td><td><button onclick="deleteEntry(${e.id})" style="color:var(--danger); background:none; border:none; font-size:20px; cursor:pointer;">&times;</button></td></tr>`;
-        });
+
+        if (monthFilter) {
+            const [year, month] = monthFilter.split('-').map(Number);
+            const daysInMonth = new Date(year, month, 0).getDate();
+            for (let i = 1; i <= daysInMonth; i++) {
+                const fullDate = `${year}-${month.toString().padStart(2, '0')}-${i.toString().padStart(2, '0')}`;
+                const entry = entries.find(e => e.date === fullDate);
+                const hours = entry ? entry.hours : 0;
+                totalH += hours;
+                const dDisp = `${i}.${month}.`;
+                if (hours > 0) {
+                    tbody.innerHTML += `<tr><td><b>${dDisp}</b><span class="note-text">${entry.note || ''}</span></td><td><b>${hours}h</b></td><td style="text-align:right"><button onclick="deleteEntry(${entry.id})" style="border:none; background:none; color:var(--danger); font-size:18px;">&times;</button></td></tr>`;
+                } else {
+                    tbody.innerHTML += `<tr class="zero-row"><td>${dDisp}</td><td>0h</td><td></td></tr>`;
+                }
+            }
+        }
         document.getElementById('totalHours').innerText = totalH;
-        document.getElementById('totalEarnings').innerText = (totalH * rate).toFixed(2) + " €";
-        renderChart(filtered, lang.hours);
+        document.getElementById('totalEarnings').innerText = `${(totalH * rate).toFixed(2)} ${currency}`;
+        renderChart(monthFilter);
     }
 
-    function renderChart(data, label) {
+    function renderChart(filter) {
+        const data = entries.filter(e => e.date.startsWith(filter)).sort((a,b) => new Date(a.date) - new Date(b.date));
         if(myChart) myChart.destroy();
         const ctx = document.getElementById('hoursChart').getContext('2d');
         myChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: data.map(e => e.date.split('-')[2] + "."),
-                datasets: [{ label: label, data: data.map(e => e.hours), borderColor: '#0d9488', backgroundColor: 'rgba(13, 148, 136, 0.1)', fill: true, tension: 0.4 }]
+                datasets: [{ data: data.map(e => e.hours), borderColor: '#0d9488', tension: 0.4, fill: true, backgroundColor: 'rgba(13, 148, 136, 0.1)' }]
             },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
         });
@@ -223,47 +208,34 @@
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
         const lang = translations[currentLang];
-        const monthFilter = document.getElementById('monthFilter').value; 
-        const [year, month] = monthFilter.split('-');
-        const rate = parseFloat(document.getElementById('hourlyRate').value) || 0;
-        let filtered = entries.filter(e => e.date.startsWith(monthFilter)).sort((a,b) => new Date(a.date) - new Date(b.date));
-
-        doc.setFillColor(13, 148, 136);
-        doc.roundedRect(14, 12, 10, 10, 2, 2, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(10);
-        doc.text("v", 17.5, 18.5);
-
-        doc.setFontSize(22);
-        doc.setTextColor(30, 41, 59);
-        doc.text("ZenHours", 28, 20);
+        const month = document.getElementById('monthFilter').value;
+        const rate = document.getElementById('hourlyRate').value;
+        const curr = document.getElementById('currencySelect').value;
+        let filtered = entries.filter(e => e.date.startsWith(month)).sort((a,b) => new Date(a.date) - new Date(b.date));
         
-        doc.setFontSize(12);
-        doc.setTextColor(100);
-        doc.text(`${lang.report}: ${month}.${year}`, 14, 32);
-
-        const rows = filtered.map(e => {
-            const d = e.date.split('-');
-            return [`${d[2]}.${d[1]}.${d[0]}.`, `${e.hours} h`];
-        });
-        const totalH = filtered.reduce((s, e) => s + e.hours, 0);
-
-        doc.autoTable({
-            startY: 40,
-            head: [[lang.date, lang.hours]],
-            body: rows,
-            foot: [[lang.statH.toUpperCase(), `${totalH} h`], ["ZARADA (EUR)", `${(totalH * rate).toFixed(2)} €`]],
-            headStyles: { fillColor: [13, 148, 136] }
-        });
-        doc.save(`ZenHours_${month}-${year}.pdf`);
+        doc.setFontSize(20); doc.text("EasyHours Report", 14, 20);
+        doc.setFontSize(10); doc.text(`Month: ${month} | Rate: ${rate} ${curr}`, 14, 28);
+        const rows = filtered.map(e => [e.date, `${e.hours} h`, e.note || ""]);
+        doc.autoTable({ startY: 35, head: [[lang.date, lang.hours, lang.note]], body: rows });
+        doc.save(`EasyHours_${month}.pdf`);
     }
 
-    function deleteEntry(id) { entries = entries.filter(e => e.id !== id); localStorage.setItem('zen_v2_final', JSON.stringify(entries)); updateUI(); }
-    function clearAllData() { if(confirm(translations[currentLang].confirm)) { entries = []; localStorage.removeItem('zen_v2_final'); updateUI(); } }
+    function exportCSV() {
+        let csv = "Date,Hours,Note\n";
+        entries.forEach(e => csv += `${e.date},${e.hours},"${e.note || ''}"\n`);
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'EasyHours_Data.csv'; a.click();
+    }
+
+    function deleteEntry(id) { entries = entries.filter(e => e.id !== id); localStorage.setItem('eh_pro_v3_final', JSON.stringify(entries)); updateUI(); }
+    function clearAllData() { if(confirm(translations[currentLang].confirm)) { entries = []; localStorage.clear(); location.reload(); } }
 
     window.onload = () => {
-        document.body.dataset.theme = localStorage.getItem('app_theme') || 'light';
         document.getElementById('langSelect').value = currentLang;
+        document.getElementById('hourlyRate').value = localStorage.getItem('eh_rate') || "";
+        document.getElementById('currencySelect').value = localStorage.getItem('eh_curr') || "€";
+        document.body.dataset.theme = localStorage.getItem('eh_theme') || 'light';
         const now = new Date();
         document.getElementById('workDate').value = now.toISOString().split('T')[0];
         document.getElementById('monthFilter').value = now.toISOString().slice(0, 7);
